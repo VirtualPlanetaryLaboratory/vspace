@@ -77,9 +77,12 @@ dSemi [1.0, 2.0] semi
         text=True
     )
 
-    # Verify error occurred (likely index error)
+    # Verify vspace reports the bad line and exits with a nonzero status
     error_output = result.stdout + result.stderr
-    assert result.returncode != 0 or "error" in error_output.lower()
+    assert result.returncode != 0, \
+        f"vspace should exit with a nonzero status on a bad line: {error_output}"
+    assert "Incorrect number of arguments" in error_output
+    assert "line" in error_output and "dSemi" in error_output
 
     # Cleanup
     shutil.rmtree(test_dir)

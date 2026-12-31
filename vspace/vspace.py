@@ -214,7 +214,7 @@ def main():
             except:
                 print('ERROR: Incorrect number of arguments.')
                 print(inputf+', line '+str(i)+': '+lines[i])
-                exit()
+                sys.exit(1)
     # End pass 1a through input file -------------------------------
     # End Megans Addition ------------------------------------------
 
@@ -389,7 +389,7 @@ def main():
                         )
                     else:
                         print("ERROR: Standard deviation must be non-negative for option "+name+".")
-                        exit()
+                        sys.exit(1)
                     if "min_cutoff" in vars() and "max_cutoff" not in vars():
                         # user has set a min value for this parameter
                         # resample any values below until all are > min_cutoff

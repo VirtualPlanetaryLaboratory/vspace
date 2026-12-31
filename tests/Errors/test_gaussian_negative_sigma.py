@@ -30,12 +30,12 @@ def test_gaussian_negative_sigma():
         text=True
     )
 
-    # Note: Current implementation uses exit() without error code (bug).
-    # This should be fixed to use sys.exit(1) or raise IOError during refactoring.
-    # For now, we verify the error message was printed.
+    # Verify vspace reports failure, so pipelines and scripts can detect it
+    error_output = result.stdout + result.stderr
+    assert result.returncode != 0, \
+        f"vspace should exit with a nonzero status on negative sigma: {error_output}"
 
     # Verify error message was printed
-    error_output = result.stdout + result.stderr
     assert "Standard deviation must be non-negative" in error_output, \
         "Error message should mention non-negative standard deviation requirement"
 
